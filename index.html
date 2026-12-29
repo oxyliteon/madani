@@ -69,8 +69,8 @@ blockquote, #kutipan { border-color: #c4572e }
 addEventListener('error', e => { if (e.message) document.getElementById('status').textContent = 'Error: ' + e.message; });
 
 // Isi dari Supabase > Project Settings > API (pakai anon/publishable key, JANGAN service_role)
-const URL_SB = 'https://PROYEKMU.supabase.co';
-const KEY_SB = 'ANON_KEY_KAMU';
+const URL_SB = 'https://zdrqmtubtsiajccxckza.supabase.co';
+const KEY_SB = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkcnFtdHVidHNpYWpjY3hja3phIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDU5MDIsImV4cCI6MjExMTU4MTkwMn0.J10Nu5qVzDjU2115mD4DO3p8GrEkSdIb-xCmXchFVSQ';
 // Panggil fungsi Supabase langsung, tanpa library dari luar
 async function rpc(nama, isi) {
   const batas = new AbortController();
@@ -159,11 +159,11 @@ function kunci(tutup, pesan) {
   $('status').textContent = pesan;
 }
 async function muat() {
-  const { data } = await rpc('baca_tamu', { token: uid });
+  const { data } = await rpc('madani_baca_tamu', { token: uid });
   if (data) gambar(data.reverse(), 'user');
 }
 async function cekSlot() {
-  const { data, error } = await rpc('hadir_tamu', { token: uid });
+  const { data, error } = await rpc('madani_hadir_tamu', { token: uid });
   if (error) kunci(true, 'Koneksi bermasalah: ' + error.message);
   else if (data) kunci(false, '');
   else kunci(true, 'Sedang penuh (terlalu banyak pengunjung). Tunggu sebentar, kolom akan terbuka otomatis.');
@@ -172,7 +172,7 @@ $('tombol').onclick = async () => {
   const isi = $('isi').value.trim();
   if (!isi) return;
   $('tombol').disabled = true;
-  const { error } = await rpc('kirim_tamu', { token: uid, teks: isi, kutipan: kutip });
+  const { error } = await rpc('madani_kirim_tamu', { token: uid, teks: isi, kutipan: kutip });
   $('tombol').disabled = false;
   if (error) { $('status').textContent = 'Belum terkirim: ' + error.message; return; }
   $('isi').value = ''; setKutip(); muat();
